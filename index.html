@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SU旅遊 Richmond Tours - 浪漫櫻花盛典</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --richmond-red: #C6152C;
+            --hover-red: #a01022;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 1. 頂部功能區 (包含你要的紅色登入按鈕) */
+        .top-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            padding: 10px 0;
+        }
+
+        .btn-login-red {
+            background-color: var(--richmond-red) !important;
+            color: white !important;
+            padding: 6px 18px;
+            border-radius: 4px;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+            .btn-login-red:hover {
+                background-color: var(--hover-red) !important;
+            }
+
+        .top-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 20px;
+        }
+
+        /* 2. 主導覽列 */
+        .main-nav .nav-link {
+            color: #333 !important;
+            font-weight: bold;
+            padding: 15px 15px !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--richmond-red) !important;
+        }
+
+        /* 3. Hero Banner (櫻花背景) */
+        .hero-section {
+            height: 480px;
+            background: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        /* 浪漫櫻吹雪圓圈文字 */
+        .promo-badge {
+            position: absolute;
+            right: 10%;
+            top: 20%;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 50%;
+            border: 1px solid #e91e63;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 4. 漂浮搜尋框 (精確還原) */
+        .search-wrapper {
+            max-width: 960px;
+            margin: -100px auto 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-tabs {
+            background: white;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            border: none;
+        }
+
+            .search-tabs .nav-link {
+                border: none;
+                color: #555;
+                padding: 15px 30px;
+                font-weight: bold;
+            }
+
+                .search-tabs .nav-link.active {
+                    color: var(--richmond-red);
+                    border-bottom: 3px solid var(--richmond-red);
+                }
+
+        .search-content {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-search-main {
+            background-color: var(--richmond-red);
+            color: white;
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            width: 100%;
+        }
+
+        /* 5. 旅客服務區 (紅色電話區) */
+        .service-container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .service-red-info {
+            background-color: var(--richmond-red);
+            color: white;
+            padding: 40px;
+            border-radius: 8px 0 0 8px;
+            text-align: center;
+        }
+
+        .service-grid-white {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 8px 8px 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .service-box {
+            padding: 25px;
+            text-align: center;
+            border: 0.5px solid #f0f0f0;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+            .service-box:hover {
+                background-color: #fff5f5;
+                color: var(--richmond-red);
+            }
+
+            .service-box i {
+                font-size: 28px;
+                display: block;
+                margin-bottom: 10px;
+                color: #888;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container d-flex justify-content-end align-items-center">
+            <a href="login.html" class="top-link"><i class="bi bi-person"></i> 會員專區</a>
+            <a href="people sing.html" class="btn-login-red">登入/註冊</a>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg main-nav sticky-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger fs-3" href="index.html">SU旅遊</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="group trip.html">團體旅遊 <span class="badge bg-danger">HOT</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="flights.html">機票</a></li>
+                    <li class="nav-item"><a class="nav-link" href="free traval.html" >自由行</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="promo-badge">
+            <h2 class="fw-bold text-danger">浪漫櫻吹雪</h2>
+            <h5 class="mb-0 text-secondary">2026 櫻花盛典</h5>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-wrapper">
+            <div class="nav nav-tabs search-tabs">
+            </div>
+            <div class="search-content">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">搜尋目的地</label>
+                        <input type="text" class="form-control" placeholder="請輸入目的地、行程關鍵字">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small">出發日期</label>
+                        <input type="date" class="form-control" value="2026-01-06">
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-search-main fw-bold"><i class="bi bi-search"></i> 搜尋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container service-container">
+        <div class="row g-0 shadow">
+            <div class="col-md-4 service-red-info">
+                <p class="small opacity-75">Traveler Service</p>
+                <h1 class="fw-bold mt-4">4493535</h1>
+                <p class="small">市話直撥，手機加(02)</p>
+            </div>
+            <div class="col-md-8 service-grid-white">
+                <a href="esim card.html" class="service-box text-decoration-none">
+                    <i class="bi bi-broadcast"></i>
+                    <span>eSIM網卡</span>
+                </a>
+
+                <a href="airport-transfer.html" class="service-box text-decoration-none">
+                    <i class="bi bi-bus-front"></i>
+                    <span>機場接送</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 text-center">
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入/註冊 - 探索您的旅程</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #C6152C; /* 山富紅 */
+            --primary-hover: #a01022;
+            --text-dark: #343a40;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* 背景圖：高解析度旅遊圖片，搭配漸變遮罩 */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1501785888041-af3ba6f60060?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* 防止滾動條 */
+        }
+
+        /* 登入/註冊卡片整體樣式 */
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95); /* 輕微透明，看得到背景 */
+            backdrop-filter: blur(8px); /* 磨砂玻璃效果 */
+            border-radius: 20px; /* 更圓潤的邊角 */
+            width: 100%;
+            max-width: 480px; /* 稍微寬一點 */
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /* 更深陰影 */
+            overflow: hidden;
+            transform: translateY(20px); /* 初始位置略低 */
+            opacity: 0; /* 初始透明 */
+            animation: fadeInSlideUp 0.8s ease-out forwards; /* 淡入上滑動畫 */
+        }
+
+        /* 動畫效果 */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 標題與 Logo 區塊 */
+        .card-header-logo {
+            background-color: var(--primary-color);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .card-header-logo i {
+                font-size: 2.2rem;
+            }
+
+        /* 切換標籤 (登入/註冊) */
+        .nav-tabs-custom {
+            border: none;
+            background-color: rgba(255, 255, 255, 0.8); /* 標籤區塊也帶點透明 */
+            border-bottom: 1px solid #dee2e6;
+        }
+
+            .nav-tabs-custom .nav-link {
+                border: none;
+                color: var(--text-light);
+                font-weight: bold;
+                font-size: 1.1rem;
+                padding: 18px 0;
+                width: 50%;
+                text-align: center;
+                border-bottom: 3px solid transparent;
+                transition: all 0.3s ease;
+            }
+
+                .nav-tabs-custom .nav-link:hover {
+                    color: var(--primary-color);
+                }
+
+                .nav-tabs-custom .nav-link.active {
+                    color: var(--primary-color) !important;
+                    background-color: white !important;
+                    border-bottom: 3px solid var(--primary-color) !important;
+                    transform: translateY(1px); /* 視覺上更突出 */
+                    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+                }
+
+        /* 表單內容區塊 */
+        .tab-content-custom {
+            padding: 40px;
+        }
+
+        /* 表單元素樣式 */
+        .form-label-custom {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control-custom {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+            .form-control-custom:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.15); /* 自定義 primary-color-rgb */
+            }
+
+            /* 由於 Bootstrap 5.3 沒有 --primary-color-rgb 變數，需要手動指定或在 JavaScript 中設定 */
+            .form-control-custom:focus {
+                box-shadow: 0 0 0 0.2rem rgba(198, 21, 44, 0.15);
+            }
+
+        /* 主要按鈕 */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-primary-custom:hover {
+                background-color: var(--primary-hover);
+                color: white;
+            }
+
+        /* 其他連結 */
+        .small-link {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .small-link:hover {
+                color: var(--primary-color);
+            }
+
+        .back-home-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .back-home-link:hover {
+                color: var(--primary-color);
+            }
+
+        /* 社群登入按鈕 */
+        .social-login-section {
+            padding: 25px 40px;
+            border-top: 1px solid #eee;
+            background-color: #f8f9fa;
+        }
+
+        .btn-social {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: transform 0.2s;
+            border: 1px solid #ddd;
+        }
+
+            .btn-social:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+        .btn-facebook {
+            color: #3b5998;
+            border-color: #3b5998;
+        }
+
+        .btn-google {
+            color: #ea4335;
+            border-color: #ea4335;
+        }
+
+        .btn-apple {
+            color: #000;
+            border-color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="card-header-logo">
+            <i class="bi bi-airplane-fill"></i> <span>SU旅遊</span>
+        </div>
+
+        <ul class="nav nav-tabs nav-tabs-custom" id="authTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button">會員登入</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-panel" type="button">免費註冊</button>
+            </li>
+        </ul>
+
+        <div class="tab-content tab-content-custom" id="authTabContent">
+            <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                <form>
+                    <div class="mb-4">
+                        <label for="loginAccount" class="form-label-custom">帳號 / 電子郵件</label>
+                        <input type="text" class="form-control-custom" id="loginAccount" placeholder="請輸入帳號或電子郵件">
+                    </div>
+                    <div class="mb-4">
+                        <label for="loginPassword" class="form-label-custom">密碼</label>
+                        <input type="password" class="form-control-custom" id="loginPassword" placeholder="請輸入密碼">
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-4 small">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label small-link" for="rememberMe">記住我</label>
+                        </div>
+                        <a href="#" class="small-link text-danger">忘記密碼？</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom">立即登入</button>
+                </form>
+            </div>
+
+            <div class="tab-pane fade" id="register-panel" role="tabpanel">
+                <form>
+                    <div class="mb-3">
+                        <label for="registerName" class="form-label-custom">真實姓名</label>
+                        <input type="text" class="form-control-custom" id="registerName" placeholder="請輸入真實姓名">
+                    </div>
+                    <div class="mb-3">
+                        <label for="registerEmail" class="form-label-custom">電子郵件</label>
+                        <input type="email" class="form-control-custom" id="registerEmail" placeholder="請輸入電子郵件">
+                    </div>
+                    <div class="mb-3">
+                        <label for="registerPassword" class="form-label-custom">設定密碼</label>
+                        <input type="password" class="form-control-custom" id="registerPassword" placeholder="至少6個字元">
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label small-link" for="agreeTerms">
+                            我已閱讀並同意 <a href="#" class="text-danger small-link">服務條款</a> 及 <a href="#" class="text-danger small-link">隱私政策</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom">完成註冊</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="social-login-section text-center">
+            <p class="text-muted mb-3">或使用社群帳號登入</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-social btn-facebook"><i class="bi bi-facebook"></i></button>
+                <button class="btn btn-social btn-google"><i class="bi bi-google"></i></button>
+                <button class="btn btn-social btn-apple"><i class="bi bi-apple"></i></button>
+            </div>
+            <a href="index.html" class="back-home-link"><i class="bi bi-arrow-left"></i> 返回首頁</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

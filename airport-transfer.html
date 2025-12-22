@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>機場接送服務 - SU旅遊</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-red: #C6152C;
+            --hover-red: #a01022;
+            --bg-light: #fdfdfd;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        /* 頁面橫幅 */
+        .transfer-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        /* 服務車型卡片 */
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+            .car-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            }
+
+        .car-img {
+            height: 180px;
+            object-fit: contain;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .car-info {
+            padding: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .price-tag {
+            color: var(--primary-red);
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        /* 底部一致性 */
+        .main-footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger fs-3" href="index.html">
+                <i class="bi bi-airplane-engines-fill me-2"></i>SU旅遊
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav mx-auto text-uppercase">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="group trip.html">團體旅遊</a></li>
+                    <li class="nav-item"><a class="nav-link" href="free traval.html">自由行</a></li>
+                    <li class="nav-item"><a class="nav-link" href="flights.html">機票</a></li>
+                    <li class="nav-item"><a class="nav-link" href="esim.html">eSIM網卡</a></li>
+                </ul>
+                <a href="pepole sing.html" class="btn btn-danger rounded-pill px-4">登入 / 註冊</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="transfer-banner">
+        <div class="container">
+            <h1 class="display-4 fw-bold">機場接送服務</h1>
+            <p class="lead">24小時專業司機服務，讓您的旅行從家門口舒適開啟</p>
+        </div>
+    </header>
+
+    <section class="container py-5">
+        <h3 class="fw-bold mb-4 border-start border-4 border-danger ps-3">推薦車型</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=600&q=80" class="car-img" alt="五人座房車">
+                    <div class="car-info">
+                        <h5 class="fw-bold">精緻五人座房車</h5>
+                        <p class="text-muted small"><i class="bi bi-people-fill me-2"></i>建議 2-3 人 | <i class="bi bi-briefcase-fill me-2"></i>2 件大行李</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$1,000 <small class="text-muted fs-6">起</small></span>
+                            <button class="btn btn-outline-danger btn-sm">立即預約</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" class="car-img" alt="七人座商務車">
+                    <div class="car-info">
+                        <h5 class="fw-bold">豪華七人座商務車</h5>
+                        <p class="text-muted small"><i class="bi bi-people-fill me-2"></i>建議 4-5 人 | <i class="bi bi-briefcase-fill me-2"></i>4 件大行李</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$1,400 <small class="text-muted fs-6">起</small></span>
+                            <button class="btn btn-outline-danger btn-sm">立即預約</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" class="car-img" alt="九人座">
+                    <div class="car-info">
+                        <h5 class="fw-bold">尊榮九人座小巴</h5>
+                        <p class="text-muted small"><i class="bi bi-people-fill me-2"></i>建議 6-8 人 | <i class="bi bi-briefcase-fill me-2"></i>6 件大行李</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$1,800 <small class="text-muted fs-6">起</small></span>
+                            <button class="btn btn-outline-danger btn-sm">立即預約</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-md-8 mb-4">
+                    <h5 class="fw-bold">實踐大學 · 產學合作專案</h5>
+                    <p class="small opacity-50">高雄校區 | 連絡電話：07-6678888</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="fw-bold mb-3">FOLLOW US</h5>
+                    <div class="social-icons fs-3 d-flex justify-content-md-end gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
